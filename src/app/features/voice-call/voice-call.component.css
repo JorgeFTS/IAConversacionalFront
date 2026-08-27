@@ -1,0 +1,673 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:host {
+  --azul-movistar: #019DF4;
+  --azul-profundo: #0B2739;
+  --fondo-noche: #0A0F1E;
+  --fondo-noche-2: #121A2E;
+  --texto-claro: #EDEFF5;
+  --texto-tenue: #8992A8;
+  --verde-hablando: #33D6A6;
+  --ambar-pensando: #E63780;
+  --rojo-colgar: #FF5A5F;
+
+  display: block;
+  height: 100%;
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Cuando el componente vive dentro del widget flotante, el propio host no debe
+   forzar altura de pantalla completa - se ajusta al tamaño real del panel. */
+:host(.flotante) {
+  height: 100%;
+  min-height: 0;
+}
+
+.pantalla-llamada {
+  height: 100%;
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 20%, var(--fondo-noche-2), var(--fondo-noche) 70%);
+  color: var(--texto-claro);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  box-sizing: border-box;
+}
+
+/* ---------- Vista inicial ---------- */
+.vista-inicio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  justify-content: center;
+  min-height: 100%;
+}
+
+.marca {
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--azul-movistar);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.titulo-inicio {
+  font-family: 'Sora', sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  margin: 0;
+  background: linear-gradient(135deg, #ffffff, var(--azul-movistar));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitulo-inicio {
+  color: var(--texto-tenue);
+  font-size: 1rem;
+  margin: 0 0 2.5rem 0;
+}
+
+.boton-llamar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--azul-movistar);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 0 0 0 rgba(1, 157, 244, 0.5);
+  animation: pulso-boton 2.5s ease-in-out infinite;
+  transition: transform 0.15s ease;
+}
+
+.boton-llamar:hover {
+  transform: scale(1.03);
+}
+
+.icono-telefono {
+  width: 20px;
+  height: 20px;
+}
+
+@keyframes pulso-boton {
+  0%   { box-shadow: 0 0 0 0 rgba(1, 157, 244, 0.45); }
+  70%  { box-shadow: 0 0 0 16px rgba(1, 157, 244, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(1, 157, 244, 0); }
+}
+
+/* ---------- Vista de llamada ---------- */
+.vista-llamada {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.encabezado-llamada {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--texto-tenue);
+}
+
+.nombre-contacto {
+  font-weight: 600;
+  color: var(--texto-claro);
+}
+
+/* ---------- El orbe: elemento distintivo de la pantalla ---------- */
+.contenedor-orbe {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1rem 0;
+}
+
+.orbe {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--azul-movistar), var(--azul-profundo));
+  z-index: 2;
+  transition: background 0.4s ease;
+}
+
+.orbe.escuchando { background: linear-gradient(135deg, var(--azul-movistar), #0576C7); }
+.orbe.pensando   { background: linear-gradient(135deg, var(--ambar-pensando), #B32063); animation: girar 1.8s linear infinite; }
+.orbe.hablando   { background: linear-gradient(135deg, var(--verde-hablando), #16A085); animation: hablar-pulso 0.9s ease-in-out infinite; }
+.orbe.llamando   { background: linear-gradient(135deg, var(--azul-movistar), var(--azul-profundo)); animation: respirar 1.2s ease-in-out infinite; }
+.orbe.finalizada { background: #3A4258; }
+
+.anillo {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid rgba(1, 157, 244, 0.35);
+  z-index: 1;
+}
+
+.anillo-1 { width: 130px; height: 130px; }
+.anillo-2 { width: 168px; height: 168px; }
+
+.anillo.escuchando, .anillo.llamando {
+  animation: expandir-anillo 2.2s ease-out infinite;
+}
+.anillo-2.escuchando, .anillo-2.llamando { animation-delay: 0.4s; }
+
+.anillo.hablando { border-color: rgba(51, 214, 166, 0.35); animation: expandir-anillo 1.2s ease-out infinite; }
+.anillo-2.hablando { animation-delay: 0.3s; }
+
+.anillo.pensando { border-color: rgba(230, 55, 128, 0.3); }
+.anillo.finalizada { border-color: rgba(255,255,255,0.08); animation: none; }
+
+@keyframes expandir-anillo {
+  0%   { transform: scale(0.85); opacity: 0.8; }
+  100% { transform: scale(1.15); opacity: 0; }
+}
+
+@keyframes respirar {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.08); }
+}
+
+/* Pulso más vivo para "hablando" - antes reusaba "respirar" (un solo vaivén suave),
+   muy plano para transmitir que Movi está efectivamente hablando. Este tiene más pasos
+   y más amplitud, simulando el vaivén irregular de una onda de voz. */
+@keyframes hablar-pulso {
+  0%   { transform: scale(1); }
+  15%  { transform: scale(1.14); }
+  30%  { transform: scale(0.95); }
+  45%  { transform: scale(1.18); }
+  60%  { transform: scale(1.02); }
+  80%  { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes girar {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.etiqueta-estado {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+  min-height: 1.4em;
+  text-align: center;
+}
+
+.duracion {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Chat de la conversación ---------- */
+.chat-conversacion {
+  width: 100%;
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-right: 0.25rem;
+}
+
+.chat-conversacion::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-conversacion::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
+.linea-transcripcion {
+  font-size: 0.95rem;
+  color: var(--texto-claro);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 0.5rem 0.8rem;
+  line-height: 1.4;
+  max-width: 90%;
+}
+
+.linea-transcripcion.cliente {
+  background: rgba(1, 157, 244, 0.12);
+  align-self: flex-end;
+}
+
+.autor {
+  font-weight: 600;
+  color: var(--azul-movistar);
+  margin-right: 0.4rem;
+}
+
+.linea-transcripcion.cliente .autor {
+  color: #7FD8FF;
+}
+
+/* ---------- Input de texto (alternativa a hablar) ---------- */
+.fila-input-texto {
+  width: 100%;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.input-texto {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  color: var(--texto-claro);
+  border-radius: 999px;
+  padding: 0.7rem 1rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.input-texto::placeholder {
+  color: var(--texto-tenue);
+}
+
+.input-texto:focus {
+  border-color: var(--azul-movistar);
+}
+
+.input-texto:disabled {
+  opacity: 0.5;
+}
+
+.boton-enviar-texto {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--azul-movistar);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.boton-enviar-texto:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+.boton-enviar-texto:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.icono-enviar {
+  width: 18px;
+  height: 18px;
+  color: #fff;
+}
+
+/* ---------- Controles ---------- */
+.controles {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.indicador-escucha {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  color: var(--texto-tenue);
+  border-radius: 999px;
+  padding: 0.9rem 1.2rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.indicador-escucha.activo {
+  background: rgba(1, 157, 244, 0.15);
+  border-color: var(--azul-movistar);
+  color: var(--texto-claro);
+}
+
+.indicador-escucha .icono-mic {
+  color: var(--texto-tenue);
+}
+
+.indicador-escucha.activo .icono-mic {
+  color: var(--azul-movistar);
+  animation: respirar 1.6s ease-in-out infinite;
+}
+
+.icono-mic { width: 18px; height: 18px; flex-shrink: 0; }
+
+.boton-colgar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--rojo-colgar);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.boton-colgar:hover { transform: scale(1.05); }
+
+.icono-colgar { width: 24px; height: 24px; color: #fff; transform: rotate(135deg); }
+
+.boton-nueva-llamada {
+  background: none;
+  border: 1.5px solid var(--azul-movistar);
+  color: var(--azul-movistar);
+  border-radius: 999px;
+  padding: 0.8rem 1.6rem;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.error {
+  color: var(--rojo-colgar);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* ---------- Aviso de derivación a asesor (vista 'finalizada') ---------- */
+.aviso-derivado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(51, 214, 166, 0.1);
+  border: 1.5px solid rgba(51, 214, 166, 0.35);
+  border-radius: 16px;
+  padding: 1.1rem 1.2rem;
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+}
+
+.icono-derivado {
+  width: 28px;
+  height: 28px;
+  color: var(--verde-hablando);
+}
+
+.aviso-derivado-texto {
+  color: var(--texto-claro);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.aviso-derivado-duracion {
+  color: var(--texto-tenue);
+  font-size: 0.78rem;
+  margin: 0;
+}
+
+/* ---------- Encuesta de cierre (puntaje + personalización) ---------- */
+.encuesta-cierre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--fondo-noche-2);
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1.1rem 1.2rem;
+  width: 100%;
+  max-width: 320px;
+}
+
+.encuesta-titulo {
+  font-size: 0.85rem;
+  color: var(--texto-claro);
+  text-align: center;
+  margin: 0.2rem 0 0;
+}
+
+.encuesta-estrellas {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.estrella {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.estrella:hover { transform: scale(1.1); }
+
+.estrella.activa { color: var(--azul-movistar); }
+
+.encuesta-opciones {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.opcion {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  color: var(--texto-tenue);
+  border-radius: 999px;
+  padding: 0.5rem 0.6rem;
+  font-family: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.opcion.activa {
+  background: rgba(1, 157, 244, 0.18);
+  border-color: var(--azul-movistar);
+  color: var(--texto-claro);
+}
+
+.boton-enviar-encuesta {
+  background: var(--azul-movistar);
+  border: none;
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.7rem 1.6rem;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.3rem;
+  width: 100%;
+}
+
+.boton-enviar-encuesta:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.encuesta-gracias {
+  color: var(--texto-tenue);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Respeta preferencia de reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .boton-llamar, .orbe, .anillo { animation: none !important; }
+}
+
+/* ---------- Modo flotante (dentro del widget/burbuja) ---------- */
+.pantalla-llamada.flotante {
+  min-height: 0;
+  height: 100%;
+  padding: 1.25rem 1rem 2rem;
+  border-radius: 0 0 20px 20px;
+  background: radial-gradient(circle at 50% 0%, var(--fondo-noche-2), var(--fondo-noche) 80%);
+  /* .panel-widget/.contenido-panel (chat-widget.component.css) tienen overflow:hidden y
+     altura fija - sin esto, contenido que no entra (ej. la tarjeta de encuesta) se corta
+     sin forma de llegar a él. justify-content: flex-start (en vez de center, heredado de
+     .pantalla-llamada base) porque center + overflow-y:auto deja el tope inalcanzable
+     al hacer scroll - problema conocido de flexbox. */
+  overflow-y: auto;
+  justify-content: flex-start;
+}
+
+.flotante .titulo-inicio {
+  font-size: 1.9rem;
+}
+
+.flotante .subtitulo-inicio {
+  margin-bottom: 1.5rem;
+}
+
+.flotante .vista-llamada {
+  gap: 1rem;
+}
+
+.flotante .contenedor-orbe {
+  width: 120px;
+  height: 120px;
+  margin: 0.25rem 0;
+}
+
+.flotante .orbe {
+  width: 64px;
+  height: 64px;
+}
+
+.flotante .anillo-1 { width: 88px; height: 88px; }
+.flotante .anillo-2 { width: 112px; height: 112px; }
+
+.flotante .etiqueta-estado {
+  font-size: 0.95rem;
+}
+
+.flotante .chat-conversacion {
+  max-height: 150px;
+}
+
+.flotante .indicador-escucha span {
+  font-size: 0.75rem;
+}
+
+/* ---------- Tarjeta de recibo (aparece en el chat) ---------- */
+.tarjeta-recibo {
+  align-self: flex-start;
+  background: linear-gradient(135deg, rgba(1, 157, 244, 0.16), rgba(1, 157, 244, 0.06));
+  border: 1.5px solid rgba(1, 157, 244, 0.35);
+  border-radius: 14px;
+  padding: 0.9rem 1.1rem;
+  margin: 0.2rem 0 0.4rem 0;
+  max-width: 220px;
+}
+
+.tarjeta-recibo-encabezado {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--azul-movistar);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.4rem;
+}
+
+.icono-recibo {
+  width: 15px;
+  height: 15px;
+}
+
+.tarjeta-recibo-monto {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--texto-claro);
+  line-height: 1.1;
+}
+
+.tarjeta-recibo-periodo {
+  font-size: 0.8rem;
+  color: var(--texto-tenue);
+  text-transform: capitalize;
+  margin-top: 0.15rem;
+}
+
+/* ---------- Pastillas de sugerencias ---------- */
+.pastillas-sugerencias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.pastilla {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  color: var(--texto-claro);
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.pastilla:hover:not(:disabled) {
+  background: rgba(1, 157, 244, 0.18);
+  border-color: var(--azul-movistar);
+}
+
+.pastilla:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.flotante .pastillas-sugerencias {
+  gap: 0.35rem;
+}
+
+.flotante .pastilla {
+  font-size: 0.7rem;
+  padding: 0.35rem 0.7rem;
+}
+
+.flotante .tarjeta-recibo-monto {
+  font-size: 1.3rem;
+}

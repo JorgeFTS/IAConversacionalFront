@@ -1,0 +1,712 @@
+/* ============================================================
+   PALETA DE COLORES (Basada en Movistar)
+   ============================================================ */
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  --brand-green: #5CB615;
+  --brand-dark-blue: #0B2739;
+  --brand-cyan: #019DF4;
+  --brand-light-blue: #CFE7FB;
+  --bg-light: #E7F3FC;
+  --white: #ffffff;
+  --text-dark: #1f2937;
+  --text-gray: #6b7280;
+  --red-alert: #E53E3E;
+  --sombra-elegante: 0 10px 25px rgba(11, 39, 57, 0.06);
+  --sombra-hover: 0 14px 30px rgba(11, 39, 57, 0.12);
+  --radio-tarjeta: 16px;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.dashboard-container {
+  min-height: 100vh;
+  background: var(--bg-light);
+  padding: 0 0 80px 0;
+}
+
+/* ==========================================
+   HEADER UNIFICADO (Igual al Home Móvil)
+   ========================================== */
+.header {
+  background-color: var(--brand-dark-blue);
+  color: var(--white);
+  padding: 0.8rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Vista móvil del header: flecha + título centrado, como la pantalla "Mi recibo" de la
+   app real - oculta en escritorio (ver .header-mobile-bar { display: flex } dentro del
+   @media max-width:767px, junto con el ocultamiento de .header-user/.header-actions). */
+.header-mobile-bar {
+  display: none;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.btn-back {
+  background: none;
+  border: none;
+  color: var(--white);
+  font-size: 1.3rem;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.header-mobile-title {
+  flex: 1;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-right: 1.8rem; /* compensa el ancho de la flecha para que el título quede realmente centrado */
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  background-color: var(--brand-cyan);
+  color: var(--brand-dark-blue);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.greeting h1 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.greeting p {
+  font-size: 0.8rem;
+  color: var(--brand-light-blue);
+  margin: 0;
+}
+
+.header-actions {
+  position: relative;
+}
+
+.menu-container {
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+
+.menu-container:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.menu-icon {
+  font-size: 1.5rem;
+  color: var(--white);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  min-width: 180px;
+  padding: 0.5rem 0;
+  display: none;
+  z-index: 200;
+}
+
+.dropdown-menu.open {
+  display: block;
+}
+
+.dropdown-item {
+  padding: 0.6rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-dark);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.dropdown-item:hover {
+  background-color: var(--bg-light);
+}
+
+.dropdown-item i {
+  font-size: 1.1rem;
+  color: var(--text-gray);
+}
+
+.dropdown-divider {
+  height: 1px;
+  background-color: var(--brand-light-blue);
+  margin: 0.25rem 0.8rem;
+}
+
+.desktop-nav {
+  display: none;
+  gap: 1.5rem;
+}
+
+.desktop-nav a {
+  color: var(--brand-light-blue);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.desktop-nav a:hover,
+.desktop-nav a.active {
+  color: var(--brand-green);
+}
+
+/* ============================================================
+   CONTENIDO PRINCIPAL
+   ============================================================ */
+.container {
+  max-width: 1200px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* MENÚ DE MESES */
+.months-nav {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: 0.6rem 1.5rem;
+  background: var(--white);
+  border-radius: 40px;
+  border: 1px solid var(--brand-light-blue);
+  box-shadow: var(--sombra-elegante);
+  margin: 0 auto 0.5rem auto;
+  width: 100%;
+  max-width: 680px;
+  color: var(--text-gray);
+  font-weight: 600;
+  overflow-x: auto;
+}
+
+.months-nav span {
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 20px;
+  transition: all 0.25s ease;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.months-nav span:hover {
+  color: var(--brand-dark-blue);
+  background-color: var(--bg-light);
+}
+
+.months-nav span.active {
+  color: var(--brand-cyan);
+  background: var(--brand-light-blue);
+}
+
+/* LAYOUT */
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.col-izquierda,
+.col-derecha {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ============================================================
+   TARJETAS (Cards)
+   ============================================================ */
+.card {
+  background: var(--white);
+  border-radius: var(--radio-tarjeta);
+  padding: 1.5rem;
+  border: 1px solid var(--brand-light-blue);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--sombra-hover);
+}
+
+.card h2,
+.card h3 {
+  color: var(--brand-dark-blue);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+/* ESTADO DEL PAGO - plano, como el "Estado: / Total:" de la app real (sin caja ni
+   badge de color, solo una etiqueta chica arriba y el valor abajo, a cada lado). */
+.status-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 1.2rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid var(--brand-light-blue);
+}
+
+.status-col small,
+.total-amount small {
+  color: var(--text-gray);
+  font-size: 0.8rem;
+  display: block;
+  font-weight: 600;
+}
+
+.status-value {
+  color: var(--brand-green);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 2px 0 0 0;
+}
+
+.status-value.status-alerta {
+  color: var(--red-alert);
+}
+
+.total-amount {
+  text-align: right;
+}
+
+.total-amount p {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--brand-dark-blue);
+  margin: 2px 0 0 0;
+}
+
+.total-desglose {
+  font-weight: 400 !important;
+  margin-top: 2px;
+}
+
+.details-list p {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  color: var(--text-gray);
+  border-bottom: 1px solid var(--brand-light-blue);
+  font-size: 0.9rem;
+}
+
+.details-list p:last-child {
+  border-bottom: none;
+}
+
+.details-list p span {
+  flex-shrink: 0;
+}
+
+.details-list p strong {
+  color: var(--brand-dark-blue);
+  text-align: right;
+}
+
+/* SECCIÓN OTROS */
+.other-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--brand-light-blue);
+  cursor: pointer;
+}
+
+.other-option:last-child {
+  border-bottom: none;
+}
+
+.other-option:hover .option-title {
+  color: var(--brand-cyan);
+}
+
+.option-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.option-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: var(--bg-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: var(--brand-dark-blue);
+  flex-shrink: 0;
+}
+
+.option-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.option-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--brand-dark-blue);
+}
+
+.option-desc {
+  font-size: 0.8rem;
+  color: var(--text-gray);
+}
+
+.option-arrow {
+  color: var(--brand-dark-blue);
+  font-weight: 700;
+}
+
+/* NOTIFICACIONES */
+.alert-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #EAF6FE;
+  border: 1.5px solid var(--brand-cyan);
+  padding: 0.9rem 1.2rem;
+  border-radius: 12px;
+  color: var(--brand-dark-blue);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.alert-banner:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(1, 157, 244, 0.18);
+}
+
+.alert-banner-icon {
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: white;
+  object-fit: contain;
+  padding: 3px;
+}
+
+.alert-banner-text {
+  flex: 1;
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.alert-banner-arrow {
+  flex-shrink: 0;
+  font-size: 1.2rem;
+  font-weight: 300;
+}
+
+/* PLAN Y ADICIONALES / MONTOS DESCONTADOS */
+.plan-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--brand-light-blue);
+  font-size: 0.9rem;
+}
+
+.plan-item:last-child {
+  border-bottom: none;
+}
+
+.plan-item-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--brand-cyan);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* Naranja para "Montos descontados" - mismo color que el ícono % de la app real. */
+.plan-item-icon-descuento {
+  background-color: #F5A623;
+}
+
+.plan-item-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.plan-item-text strong {
+  color: var(--brand-dark-blue);
+}
+
+.plan-item-text p {
+  font-size: 0.78rem;
+  color: var(--text-gray);
+  margin-top: 2px;
+}
+
+.plan-item-monto {
+  flex-shrink: 0;
+  color: var(--brand-dark-blue);
+}
+
+.plan-item-monto.descuento {
+  color: var(--red-alert);
+}
+
+/* GRÁFICO EVOLUTIVO */
+.bar-chart {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 140px;
+  gap: 10px;
+  padding-top: 1rem;
+}
+
+.bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  gap: 6px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.bar {
+  width: 100%;
+  max-width: 26px;
+  background: var(--brand-light-blue);
+  border-radius: 6px 6px 2px 2px;
+  min-height: 6px;
+}
+
+.bar-col:nth-child(5) .bar,
+.bar-col:nth-child(6) .bar {
+  background: linear-gradient(180deg, var(--brand-cyan), var(--brand-dark-blue));
+}
+
+.bar-val {
+  font-size: 0.7rem;
+  color: var(--brand-dark-blue);
+  font-weight: 700;
+}
+
+.bar-label {
+  font-size: 0.7rem;
+  text-align: center;
+  color: var(--text-gray);
+  line-height: 1.1;
+}
+
+/* ==========================================
+   BARRA DE NAVEGACIÓN MÓVIL (Recibo Page)
+   ========================================== */
+.mobile-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: var(--white);
+  display: flex;
+  justify-content: space-around;
+  padding: 0.6rem 0;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+  z-index: 1000;
+}
+
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: inherit;
+  padding: 0.4rem 0.6rem;
+  color: var(--text-gray);
+  font-size: 0.75rem;
+  transition: color 0.2s ease;
+  border-radius: 8px;
+}
+
+.nav-item.active {
+  color: var(--brand-dark-blue);
+  font-weight: bold;
+}
+
+.nav-icon {
+  font-size: 1.2rem;
+  pointer-events: none;
+}
+
+.nav-label {
+  font-size: 0.7rem;
+  pointer-events: none;
+}
+
+/* ==========================================
+   TARJETA DE LLAMADA A LA IA
+   ========================================== */
+/* Antes vivía solo dentro de @media (max-width: 480px) - por eso en desktop/tablet la
+   tarjeta se veía sin estilo (sin degradado, sombra ni hover), como un div en blanco. */
+.ia-prompt-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #E6F7F9 0%, #B2DFDB 100%);
+  padding: 0.9rem 1.2rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 8px rgba(1, 157, 244, 0.08);
+}
+
+.ia-prompt-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(1, 157, 244, 0.2);
+}
+
+.ia-prompt-icon {
+  font-size: 1.8rem;
+}
+
+.ia-prompt-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.ia-prompt-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--brand-dark-blue);
+}
+
+.ia-prompt-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.ia-prompt-arrow {
+  font-size: 1.2rem;
+  color: var(--brand-dark-blue);
+  font-weight: 300;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (min-width: 768px) {
+  .dashboard-container {
+    padding: 0;
+  }
+
+  .mobile-nav {
+    display: none;
+  }
+
+  .desktop-nav {
+    display: flex;
+  }
+
+  .dashboard-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Mismo umbral que @media (min-width: 768px) de arriba, así no queda ninguna zona
+   intermedia sin cubrir por ninguno de los dos. */
+@media (max-width: 767px) {
+  /* Header como el de la app real: barra celeste sólida con flecha + "Mi recibo"
+     centrado, en vez del navbar oscuro con avatar/saludo/menú de escritorio. */
+  .header {
+    background-color: var(--brand-cyan);
+  }
+
+  .header-mobile-bar {
+    display: flex;
+  }
+
+  .header-user,
+  .header-actions {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .months-nav {
+    gap: 0.5rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .months-nav span {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+  }
+
+  /* Estado y Total quedan lado a lado (como en la app real) incluso en pantallas
+     chicas - solo se achica un poco la tipografía del monto para que entre bien. */
+  .total-amount p {
+    font-size: 1.4rem;
+  }
+
+  .bar-chart {
+    height: 100px;
+  }
+
+  .bar {
+    max-width: 18px;
+  }
+}

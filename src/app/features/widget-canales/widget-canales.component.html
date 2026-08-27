@@ -1,0 +1,71 @@
+<!-- ==========================================
+   WIDGET DE CANALES DE ATENCIÓN
+   ========================================== -->
+
+<div class="floating-container">
+
+  <!-- PANEL DESPLEGABLE -->
+  <div class="channels-panel" [class.open]="isOpen">
+
+    <div class="panel-header">
+      <div class="panel-header-title">
+        <div>
+          <h3>Canales de Atención</h3>
+          <p>¿Cómo prefieres comunicarte hoy?</p>
+        </div>
+      </div>
+      <button class="btn-close-panel" (click)="toggleWidget()">✕</button>
+    </div>
+
+    <div class="panel-body">
+
+      <!-- CANAL 1: Movi (DESTACADO) -->
+      <div class="channel-item featured-ia" (click)="openChannel('Movi')">
+        <span class="badge-tag">IA 24/7</span>
+        <div class="channel-icon">
+          <img
+            ngSrc="assets/images/movi_head.png"
+            alt="Movi"
+            width="255"
+            height="38"
+            priority
+            style="object-fit: contain; border-radius: 4px;"
+          />
+        </div>
+
+
+
+
+
+        <div class="channel-info">
+          <h4>Movi · Inteligencia Artificial</h4>
+          <p>Preguntas Frecuentes, servicios o planes al instante.</p>
+        </div>
+      </div>
+      <!-- CANAL 2: WhatsApp (Bot Lucía) -->
+      <div class="channel-item wa-item" (click)="openChannel('WhatsApp Bot Lucía')">
+        <div class="channel-icon wa-bg">
+          <i class="bi bi-whatsapp"></i>
+        </div>
+        <div class="channel-info">
+          <h4>WhatsApp Movistar</h4>
+          <p>Asistente virtual / Bot Lucía</p>
+        </div>
+      </div>
+
+
+    </div>
+
+    <div class="panel-footer">
+      ¿Necesitas ayuda? <a href="#" (click)="$event.preventDefault()">Centro de Ayuda / FAQ</a>
+    </div>
+
+  </div>
+
+  <!-- BOTÓN TRIGGER FLOTANTE -->
+  <button class="btn-floating-toggle" (click)="toggleWidget()" title="Canales de atención">
+    <span class="pulse-dot"></span>
+    <span class="btn-icon">{{ (isOpen || claraAbierta) ? '✕' : '💬' }}</span>
+  </button>
+
+</div>

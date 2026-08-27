@@ -1,0 +1,188 @@
+<!-- ==========================================
+   LOGIN - NUEVO DISEÑO COMPLETO
+   ========================================== -->
+<div class="app-container">
+  <div class="main-layout">
+
+    <!-- COLUMNA IZQUIERDA / SUPERIOR: ILUSTRACIÓN Y MARCA -->
+    <div class="hero-section">
+      <div class="brand-logo">
+        <svg viewBox="0 0 100 100" fill="white">
+          <path d="M15,65 C15,35 30,20 42,45 C48,57 52,57 58,45 C70,20 85,35 85,65 C85,80 75,80 70,68 C65,55 60,50 50,70 C40,50 35,55 30,68 C25,80 15,80 15,65 Z" />
+        </svg>
+      </div>
+
+      <div class="illustration-container">
+        <svg viewBox="0 0 390 220" width="100%" height="100%" preserveAspectRatio="xMidYMax slice">
+          <!-- Fondo y formas decorativas -->
+          <ellipse cx="80" cy="40" rx="60" ry="20" fill="rgba(255,255,255,0.2)" />
+          <ellipse cx="280" cy="50" rx="70" ry="25" fill="rgba(255,255,255,0.25)" />
+          <polygon points="-20,220 120,80 250,220" fill="#033a6b" />
+          <polygon points="100,220 260,60 390,220" fill="#002b52" />
+          <polygon points="180,220 320,100 420,220" fill="#001d3a" />
+          <polygon points="260,60 235,95 250,100 260,90 275,100 285,95" fill="#e0f2fe" opacity="0.9" />
+          <path d="M-10,180 Q100,160 220,190 T400,170 L400,220 L-10,220 Z" fill="#051424" />
+          <!-- Llama/Alpaca -->
+          <g transform="translate(100, 145) scale(0.5)">
+            <ellipse cx="30" cy="30" rx="15" ry="10" fill="#001d3a" />
+            <rect x="35" y="5" width="5" height="25" fill="#001d3a" rx="2" />
+            <circle cx="38" cy="5" r="4" fill="#001d3a" />
+            <rect x="20" y="38" width="3" height="15" fill="#001d3a" />
+            <rect x="37" y="38" width="3" height="15" fill="#001d3a" />
+          </g>
+          <!-- Persona -->
+          <g transform="translate(210, 110)">
+            <path d="M22,10 Q28,2 34,10 Z" fill="#e11d48" />
+            <circle cx="28" cy="14" r="5" fill="#fbcfe8" />
+            <path d="M12,22 L44,22 L38,55 L18,55 Z" fill="#e11d48" />
+            <path d="M18,55 L38,55" stroke="#facc15" stroke-width="3" stroke-dasharray="2,2" />
+            <rect x="20" y="55" width="5" height="25" fill="#f8fafc" />
+            <rect x="30" y="55" width="5" height="20" fill="#f8fafc" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- COLUMNA DERECHA / INFERIOR: INTERACCIÓN -->
+    <div class="interaction-section">
+
+      <!-- ===== VISTA INICIAL: BOTONES Y ACCESOS RÁPIDOS ===== -->
+      <div *ngIf="!mostrarLogin" class="vista-inicial">
+        <div class="actions-container">
+          <button class="btn btn-register" (click)="registrar()">Registrarme</button>
+          <button class="btn btn-login" (click)="iniciarSesion()">
+            Iniciar sesión
+            <div class="click-indicator">
+              <i class="bi bi-hand-index"></i>
+            </div>
+          </button>
+        </div>
+
+        <div class="shortcuts-grid">
+          <div class="shortcut-item">
+            <i class="bi bi-search shortcut-icon"></i>
+            <label>Seguimiento<br />de pedido</label>
+          </div>
+          <div class="shortcut-item">
+            <i class="bi bi-wrench shortcut-icon"></i>
+            <label>Seguimiento<br />de averías</label>
+          </div>
+          <div class="shortcut-item">
+            <svg viewBox="0 0 100 100" class="shortcut-icon" fill="currentColor">
+              <path d="M15,65 C15,35 30,20 42,45 C48,57 52,57 58,45 C70,20 85,35 85,65 C85,80 75,80 70,68 C65,55 60,50 50,70 C40,50 35,55 30,68 C25,80 15,80 15,65 Z" />
+            </svg>
+            <label>Web<br />Movistar</label>
+          </div>
+          <div class="shortcut-item">
+            <i class="bi bi-phone shortcut-icon"></i>
+            <label>Celulares<br />Movistar</label>
+          </div>
+          <div class="shortcut-item">
+            <i class="bi bi-house shortcut-icon"></i>
+            <label>Planes<br />Hogar</label>
+          </div>
+          <div class="shortcut-item">
+            <i class="bi bi-sim shortcut-icon"></i>
+            <label>Portar<br />mi línea</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== VISTA DE LOGIN: FORMULARIO ===== -->
+      <div *ngIf="mostrarLogin" class="vista-login">
+        <!-- Botón volver -->
+        <button class="btn-volver" (click)="volver()">
+          <i class="bi bi-arrow-left"></i> Volver
+        </button>
+
+        <!-- Título -->
+        <h2 class="login-titulo">Iniciar sesión</h2>
+        <p class="login-subtitulo">Ingresa tu código de cliente para continuar</p>
+
+        <!-- Selector de roles -->
+        <div class="roles-container">
+          <p class="roles-label">¿Quién eres hoy?</p>
+          <div class="roles-grid">
+            <div
+              *ngFor="let rol of getRoles()"
+              class="rol-card"
+              [class.activo]="rolSeleccionado === rol.id"
+              (click)="seleccionarRol(rol.id)"
+            >
+              <div class="rol-icono"><i class="{{ rol.icono }}"></i></div>
+              <div class="rol-info">
+                <span class="rol-titulo">{{ rol.titulo }}</span>
+                <span class="rol-descripcion">{{ rol.descripcion }}</span>
+              </div>
+              <div class="rol-check" *ngIf="rolSeleccionado === rol.id">✓</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario de login (dinámico según rol) -->
+        <form (ngSubmit)="handleLogin($event)" class="login-form">
+
+          <!-- ========================================== -->
+          <!-- OPCIÓN 1: CLIENTE O ASESOR (Un solo código) -->
+          <!-- ========================================== -->
+          <div class="input-group" *ngIf="rolSeleccionado === 'cliente' || rolSeleccionado === 'asesor'">
+            <label class="input-label">
+              {{ rolSeleccionado === 'cliente' ? 'Código de cliente' : 'Código de asesor' }}
+            </label>
+            <input
+              type="text"
+              id="codigoAcceso"
+              placeholder="{{ rolSeleccionado === 'cliente' ? 'ej. 733022721' : 'ej. ASE-987654321' }}"
+              [(ngModel)]="codigoAcceso"
+              name="codigoAcceso"
+              [disabled]="validando"
+              required
+            />
+          </div>
+
+          <p class="login-error" *ngIf="errorLogin">{{ errorLogin }}</p>
+
+          <!-- ========================================== -->
+          <!-- OPCIÓN 2: ADMINISTRADOR (Usuario y Contraseña) -->
+          <!-- ========================================== -->
+          <div *ngIf="rolSeleccionado === 'administrador'" class="admin-fields">
+            <div class="input-group">
+              <label class="input-label">Usuario administrador</label>
+              <input
+                type="text"
+                id="adminUser"
+                placeholder="admin"
+                [(ngModel)]="adminUser"
+                name="adminUser"
+                required
+              />
+            </div>
+            <div class="input-group">
+              <label class="input-label">Contraseña</label>
+              <input
+                type="password"
+                id="adminPass"
+                placeholder="••••••••"
+                [(ngModel)]="adminPass"
+                name="adminPass"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Botón común para todos -->
+          <button type="submit" class="btn-primary" [disabled]="validando">
+            {{ validando ? 'Verificando...' : 'INGRESAR' }}
+          </button>
+        </form>
+        <!-- Términos -->
+        <p class="terms-text">
+          Al acceder has leído y aceptado nuestros<br />
+          <a href="#">términos y condiciones</a>
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</div>

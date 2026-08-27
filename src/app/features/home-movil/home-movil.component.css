@@ -1,0 +1,714 @@
+/* ==========================================
+   HOME MÓVIL - ESTILO APP MI MOVISTAR
+   ========================================== */
+
+/* ==========================================
+   1. VARIABLES Y PALETA DE COLORES
+   ========================================== */
+:host {
+  --brand-green: #5CB615;
+  --brand-dark-blue: #0B2739;
+  --brand-cyan: #019DF4;
+  --brand-light-blue: #CFE7FB;
+  --bg-light: #E7F3FC;
+  --white: #ffffff;
+  --text-dark: #1f2937;
+  --text-gray: #6b7280;
+}
+
+/* ==========================================
+   2. CONTENEDOR PRINCIPAL
+   ========================================== */
+.home-movil-container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 0 70px 0;
+  background: var(--bg-light);
+  min-height: 100vh;
+  position: relative;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text-dark);
+}
+
+/* ==========================================
+   3. HEADER (Nuevo diseño con menú de 3 puntos)
+   ========================================== */
+.header {
+  background-color: var(--brand-dark-blue);
+  color: var(--white);
+  padding: 0.8rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Vista móvil del header: hamburguesa + saludo + refresh, como la app real (fondo
+   blanco, no el navbar oscuro) - oculta en escritorio, ver @media min-width:768px. */
+.header-mobile-bar {
+  display: none;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+}
+
+.btn-hamburger,
+.btn-refresh {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 1.3rem;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.header-mobile-title {
+  flex: 1;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Lado izquierdo: Usuario */
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  background-color: var(--brand-cyan);
+  color: var(--brand-dark-blue);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.greeting h1 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.greeting p {
+  font-size: 0.8rem;
+  color: var(--brand-light-blue);
+  margin: 0;
+}
+
+/* Lado derecho: Menú */
+.header-actions {
+  position: relative;
+}
+
+.menu-container {
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+
+.menu-container:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.menu-icon {
+  font-size: 1.5rem;
+  color: var(--white);
+}
+
+/* Menú desplegable - compartido entre la hamburguesa (móvil) y los 3 puntos
+   (escritorio), anclado directamente a .header (position: sticky ya le sirve de
+   contenedor). Ver .dropdown-menu { left/right } en los media queries de abajo. */
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 1rem;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  min-width: 180px;
+  padding: 0.5rem 0;
+  display: none;
+  z-index: 200;
+}
+
+.dropdown-menu.open {
+  display: block;
+}
+
+.dropdown-item {
+  padding: 0.6rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-dark);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.dropdown-item:hover {
+  background-color: var(--bg-light);
+}
+
+.dropdown-item i {
+  font-size: 1.1rem;
+  color: var(--text-gray);
+}
+
+.dropdown-divider {
+  height: 1px;
+  background-color: var(--brand-light-blue);
+  margin: 0.25rem 0.8rem;
+}
+
+/* Menú web (visible solo en pantallas grandes) */
+.desktop-nav {
+  display: none;
+  gap: 1.5rem;
+}
+
+.desktop-nav a {
+  color: var(--brand-light-blue);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.desktop-nav a:hover,
+.desktop-nav a.active {
+  color: var(--brand-green);
+}
+
+/* ==========================================
+   4. CONTENIDO PRINCIPAL
+   ========================================== */
+.container {
+  max-width: 1200px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Banner Nivel / Movistar Gold - degradado dorado, como el de la app real
+   (antes tenía el degradado azul/cian de "Mi Recibo", no distinguía el nivel). */
+.level-badge {
+  background: linear-gradient(135deg, #F0C94A, #C9971F);
+  color: var(--brand-dark-blue);
+  padding: 0.8rem 1.2rem;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.level-badge span {
+  font-weight: bold;
+}
+
+.btn-gold {
+  background: none;
+  color: var(--brand-dark-blue);
+  border: none;
+  padding: 0.4rem 0.2rem;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-gold:hover {
+  opacity: 0.7;
+}
+
+.btn-cyan {
+  background-color: var(--brand-cyan);
+  color: var(--white);
+  border-radius: 20px;
+  padding: 0.4rem 1rem;
+}
+
+/* Selector de servicio - ícono + número + tipo de línea + chevron, como la app real
+   (antes era solo un <select> pelado, sin mostrar el número). */
+.selector-card {
+  background: var(--white);
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  border: 1px solid var(--brand-light-blue);
+}
+
+.selector-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--bg-light);
+  color: var(--brand-dark-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.selector-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.selector-info strong {
+  font-size: 1rem;
+  color: var(--brand-dark-blue);
+}
+
+.selector-info select {
+  border: none;
+  background: transparent;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-gray);
+  outline: none;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+}
+
+.selector-chevron {
+  color: var(--text-gray);
+  flex-shrink: 0;
+}
+
+/* Banner promocional - degradado vibrante, como el carrusel de la app real (antes era
+   una tarjeta blanca plana con un borde verde, poco llamativa). */
+.promo-banner {
+  background: linear-gradient(135deg, #E91E8C, #6A2FC4);
+  border-left: none;
+  border-radius: 12px;
+  padding: 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.promo-banner h3 {
+  color: var(--white);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.promo-banner .promo-plan {
+  color: var(--white);
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.promo-banner p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+/* Puntos decorativos de carrusel (una sola promo real por ahora, pero visualmente
+   comunica que hay más, como en la app real). */
+.promo-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: -0.6rem;
+}
+
+.promo-dots .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-light-blue);
+}
+
+.promo-dots .dot.active {
+  background: var(--brand-cyan);
+  width: 16px;
+  border-radius: 4px;
+}
+
+/* "Mi Recibo" reusa .promo-banner pero con el degradado azul oscuro original, para
+   distinguirse del banner de promo (rosa/morado). Antes no tenía (click) ni
+   cursor:pointer - se veía tapeable pero no hacía nada (ver home-movil.component.html). */
+.promo-recibo {
+  background: linear-gradient(135deg, var(--brand-cyan), var(--brand-dark-blue));
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.promo-recibo:hover {
+  transform: translateY(-2px);
+}
+
+/* Acciones rápidas */
+.quick-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.action-btn {
+  background: var(--white);
+  border: 1px solid var(--brand-light-blue);
+  padding: 1.2rem 1rem;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-cyan);
+}
+
+.action-icon {
+  width: 48px;
+  height: 48px;
+  background-color: var(--brand-cyan);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 1.3rem;
+}
+
+.action-btn span {
+  font-weight: 600;
+  color: var(--brand-dark-blue);
+  font-size: 0.9rem;
+}
+
+/* Sección Consumos */
+.section-title {
+  font-size: 1.1rem;
+  color: var(--brand-dark-blue);
+  margin-bottom: 0.5rem;
+}
+
+.consumos-sub {
+  font-size: 0.85rem;
+  color: var(--text-gray);
+  margin-bottom: 1rem;
+}
+
+.consumos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.consumo-card {
+  background: var(--white);
+  padding: 1.2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  text-align: center;
+  border-top: 4px solid var(--brand-cyan);
+}
+
+.consumo-card-green {
+  border-top-color: var(--brand-green);
+}
+
+.consumo-card h4 {
+  color: var(--text-gray);
+  font-size: 0.85rem;
+  margin-bottom: 0.6rem;
+}
+
+.consumo-label {
+  font-size: 0.75rem;
+  color: var(--text-gray);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 2px;
+}
+
+.consumo-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--red-alert, #E53E3E);
+  display: inline-block;
+}
+
+.consumo-value {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--brand-dark-blue);
+}
+
+.consumo-limit {
+  font-size: 0.8rem;
+  color: var(--text-gray);
+  margin-top: 4px;
+}
+
+.consumo-vence {
+  font-size: 0.7rem;
+  color: var(--text-gray);
+  margin-top: 6px;
+}
+
+/* Botón "Ver mi plan" - ancho completo, outline, como el de la app real */
+.btn-ver-plan {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.8rem;
+  background: var(--white);
+  border: 1.5px solid var(--brand-cyan);
+  color: var(--brand-cyan);
+  border-radius: 25px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.2s;
+}
+
+.btn-ver-plan:hover {
+  background-color: var(--bg-light);
+}
+
+/* Layout columnas para web */
+.dashboard-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.col-principal {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.col-secundaria {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ==========================================
+   BARRA DE NAVEGACIÓN MÓVIL (CORREGIDA)
+   ========================================== */
+.mobile-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: var(--white);
+  display: flex;
+  justify-content: space-around;
+  padding: 0.6rem 0;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+  /* REVIERTE CUALQUIER BLOQUEO PONIEDO LA BARRA POR ENCIMA DE TODO */
+  z-index: 99999 !important;
+}
+
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: inherit;
+  padding: 0.4rem 0.2rem;
+  color: var(--text-gray);
+  font-size: 0.75rem;
+  transition: color 0.2s ease;
+  border-radius: 8px;
+
+  /* SOLUCIÓN: Eleva los botones por encima de los widgets flotantes */
+  position: relative;
+  z-index: 1001;
+}
+
+/* Captura el clic dentro de todo el botón */
+.nav-item * {
+  pointer-events: none;
+}
+
+.nav-item.active {
+  color: var(--brand-dark-blue);
+  font-weight: bold;
+}
+
+.nav-icon {
+  font-size: 1.2rem;
+}
+
+.nav-label {
+  font-size: 0.7rem;
+}
+
+/* "Beneficios" (3er tab, el del medio) elevado como botón circular dorado (FAB),
+   igual que en la app real - el trofeo de "Movistar Gold" queda siempre a mano. */
+.nav-item:nth-child(3) {
+  position: relative;
+  top: -18px;
+}
+
+.nav-item:nth-child(3) .nav-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F0C94A, #C9971F);
+  color: var(--white);
+  font-size: 1.3rem;
+  box-shadow: 0 4px 10px rgba(201, 151, 31, 0.4);
+}
+
+.nav-item:nth-child(3) .nav-label {
+  margin-top: 2px;
+}
+
+.nav-item:nth-child(3).active .nav-icon {
+  box-shadow: 0 4px 14px rgba(201, 151, 31, 0.6);
+}
+
+/* ==========================================
+   6. MEDIA QUERIES (ADAPTACIÓN WEB)
+   ========================================== */
+@media (min-width: 768px) {
+  .home-movil-container {
+    padding-bottom: 0;
+  }
+
+  .mobile-nav {
+    display: none;
+  }
+
+  .desktop-nav {
+    display: flex;
+  }
+
+  .dashboard-layout {
+    flex-direction: row;
+  }
+
+  .col-principal {
+    flex: 2;
+  }
+
+  .col-secundaria {
+    flex: 1;
+  }
+
+  .consumos-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}
+
+/* Mismo umbral que @media (min-width: 768px) de arriba, para no dejar ninguna zona
+   intermedia sin cubrir. */
+@media (max-width: 767px) {
+  /* Header como el de la app real: barra blanca con hamburguesa + saludo + refresh,
+     en vez del navbar oscuro con avatar y menú de 3 puntos. */
+  .header {
+    background-color: var(--white);
+    color: var(--text-dark);
+  }
+
+  .header-mobile-bar {
+    display: flex;
+  }
+
+  .header-user,
+  .header-actions {
+    display: none;
+  }
+
+  .dropdown-menu {
+    left: 1rem;
+    right: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .quick-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .consumos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .promo-banner {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.8rem;
+  }
+
+  /* AGREGA ESTO AL FINAL DE LA MEDIA QUERY */
+  .mobile-nav {
+    padding: 0.4rem 0;
+    gap: 0;
+  }
+  .nav-item {
+    padding: 0.6rem 0.1rem; /* Aumenta el área cliqueable */
+    min-width: 60px;        /* Fuerza un ancho mínimo para que el dedo pueda acertar */
+    gap: 2px;               /* Reduce el espacio entre el icono y el texto */
+  }
+  .nav-icon {
+    font-size: 1.4rem;      /* Icono un poco más grande */
+  }
+  .nav-label {
+    font-size: 0.65rem;     /* Texto un poco más pequeño para que quepa */
+  }
+  /* NOTA: antes había acá un parche que ponía app-widget-canales/app-chat-widget en
+     position:relative + z-index:99990 + pointer-events:none (con pointer-events:auto
+     restablecido en sus hijos) para intentar que no taparan la barra inferior. Ese
+     parche, por especificidad CSS (un selector de tipo+atributo definido en el
+     componente PADRE le gana al :host del componente hijo), terminaba pisando el
+     position:fixed/z-index propios de chat-widget - degradándolo a position:relative
+     y atrapando su z-index dentro de un stacking context más bajo que .mobile-nav,
+     y era la causa más probable de que los clics del dashboard dejaran de funcionar.
+     Ya no hace falta: .btn-floating-toggle y .floating-container/:host tienen su
+     propio z-index: 100000 (por encima de .mobile-nav) directamente en cada
+     componente - ver chat-widget.component.css y widget-canales.component.css. */
+}

@@ -1,0 +1,34 @@
+<!-- Burbuja flotante con estilo de widget-canales -->
+<button *ngIf="mostrarBoton" class="btn-floating-toggle" (click)="toggle()">
+  <span class="pulse-dot"></span>
+  <span class="btn-icon">{{ abierto ? '✕' : '💬' }}</span>
+</button>
+
+<!-- Panel del asistente (solo si está abierto) -->
+<div class="panel-widget" *ngIf="abierto">
+
+  <!-- Cabecera común -->
+  <div class="header-panel">
+    <div class="titulo-header">
+      <span class="punto-online"></span>
+      Movi · Movistar
+    </div>
+    <button class="boton-cerrar-panel" (click)="toggle()">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Contenido del panel: va directo a la llamada (voz + texto conviven ahí adentro) -->
+  <div class="contenido-panel">
+    <div class="call-view">
+      <app-voice-call
+        [flotante]="true"
+        [clienteId]="clienteId"
+        [autoIniciar]="autoIniciarLlamada"
+        [mensajeContinuidad]="mensajeContinuidad">
+      </app-voice-call>
+    </div>
+  </div>
+</div>

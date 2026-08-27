@@ -1,0 +1,143 @@
+<div class="dashboard-container">
+
+  <!-- BARRA SUPERIOR B2B -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-logo">m</div>
+      <span>Plataforma de Atención B2B — Movistar Perú</span>
+    </div>
+    <div class="agent-info">
+      <span><span class="status-dot"></span> Asesor: <strong>{{ asesorNombre }}</strong> (Cod_Asesor: {{ asesorCodigo }})</span>
+      <span>|</span>
+      <span>Mesa: {{ mesa }}</span>
+      <button class="btn-logout" (click)="cerrarSesion()">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <div class="main-container">
+
+    <!-- SIDEBAR: RESUMEN INTELIGENTE DE MOVA (HAND-OFF) -->
+    <aside class="sidebar-mova">
+      <div class="mova-header">
+        <div class="mova-title">
+          <img
+            ngSrc="assets/images/movi_head.png"
+            alt="Movi"
+            width="200"
+            height="38"
+            priority
+            style="object-fit: contain; border-radius: 4px;"
+          />
+          <span>Smart Hand-off de MOVA</span>
+        </div>
+        <div class="mova-summary">
+          {{ handoff.resumen }}
+        </div>
+        <div class="mova-detail-item">
+          <strong>Causa detectada por IA:</strong> {{ handoff.causa }}
+        </div>
+        <div class="mova-detail-item">
+          <strong>Fricción:</strong> {{ handoff.friccion }}
+        </div>
+      </div>
+
+      <div class="chat-transcript-title">Transcripción previa (IA - Cliente)</div>
+
+      <div class="transcript-box">
+        <div *ngFor="let msg of transcripcion" class="chat-msg" [ngClass]="msg.autor === 'user' ? 'user' : 'bot'">
+          {{ msg.texto }}
+        </div>
+      </div>
+    </aside>
+
+    <!-- AREA PRINCIPAL: FICHA Y CONCEPTOS DE FACTURACIÓN -->
+    <main class="content-area">
+
+      <!-- FICHA DEL CLIENTE -->
+      <section class="client-card">
+        <div class="client-profile">
+          <div class="avatar-large">{{ cliente.nombre.charAt(0) }}</div>
+          <div class="client-data">
+            <h2>{{ cliente.nombre }}</h2>
+            <p>Cod_Cliente: {{ cliente.codigo }} </p>
+            <span class="plan-badge">{{ cliente.plan }}</span>
+          </div>
+        </div>
+        <div class="account-status">
+          <div class="status-pill pending">Deuda Pendiente: {{ cliente.deuda }}</div>
+          <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 6px;">Vence: {{ cliente.vencimiento }}</p>
+        </div>
+      </section>
+
+      <!-- GRID CON COMPARATIVA Y DESGLOSE -->
+      <div class="dashboard-grid">
+
+        <!-- TABLA 1: COMPARATIVA DE RECIBOS ULTIMOS 3 MESES -->
+        <div class="card">
+          <div class="card-title">
+            <span>Histórico de Recibos</span>
+            <span style="font-size: 0.78rem; color: var(--text-muted);">Ciclo 15</span>
+          </div>
+          <table>
+            <thead>
+            <tr>
+              <th>Periodo</th>
+              <th>Emisión</th>
+              <th>Estado</th>
+              <th class="text-right">Total</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let recibo of historialRecibos" [ngClass]="{'highlight-row': !recibo.pagado}">
+              <td>{{ recibo.periodo }}</td>
+              <td>{{ recibo.emision }}</td>
+              <td><span [style.color]="recibo.pagado ? 'var(--status-paid)' : 'var(--status-pending)'" style="font-weight:600;">{{ recibo.estado }}</span></td>
+              <td class="amount" [style.color]="!recibo.pagado ? 'var(--status-alert)' : ''">{{ recibo.total }}</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- TABLA 2: DESGLOSE DEL RECIBO ACTUAL (AGOSTO) -->
+        <div class="card">
+          <div class="card-title">
+            <span>Desglose Recibo Actual (Agosto)</span>
+            <span style="font-size: 0.78rem; color: var(--mova-accent); font-weight:600;">Analizado por MOVA</span>
+          </div>
+          <table>
+            <thead>
+            <tr>
+              <th>Concepto</th>
+              <th>Tipo</th>
+              <th class="text-right">Monto</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let item of desgloseRecibo" [ngClass]="{'highlight-row': item.destacado}">
+              <td>{{ item.concepto }}</td>
+              <td>{{ item.tipo }}</td>
+              <td class="amount" [style.color]="item.destacado && item.monto !== 'S/ 0.00' ? 'var(--status-alert)' : ''">{{ item.monto }}</td>
+            </tr>
+            <tr style="border-top: 2px solid var(--border-color);">
+              <td><strong>Total a Pagar</strong></td>
+              <td></td>
+              <td class="amount" style="font-size: 1rem; color: var(--status-alert);"><strong>S/ 145.00</strong></td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <!-- BARRA DE ACCIONES PARA EL ASESOR -->
+      <div class="action-bar">
+        <button class="btn btn-secondary" (click)="ajustarCargo()">Ajustar / Anular Cargo (S/ 10.00)</button>
+        <button class="btn btn-secondary" (click)="explicarProrrateo()">Explicar Prorrateo al Cliente</button>
+        <button class="btn btn-primary" (click)="resolverCaso()">Resolver y Cerrar Caso</button>
+      </div>
+
+    </main>
+
+  </div>
+
+</div>

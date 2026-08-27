@@ -1,0 +1,133 @@
+<div class="admin-container">
+
+  <!-- HEADER -->
+  <header class="admin-header">
+    <div class="header-left">
+      <h1>Panel de Control General</h1>
+    </div>
+    <div class="header-right">
+      <button class="btn-notificaciones" title="Notificaciones">
+        <i class="fas fa-bell"></i>
+        <span class="badge"></span>
+      </button>
+      <button class="btn-primary" (click)="nuevoAsesor()">
+        <i class="fas fa-user-plus"></i> Nuevo Asesor
+      </button>
+      <button class="btn-logout" (click)="cerrarSesion()">
+        <i class="fas fa-sign-out-alt"></i> Salir
+      </button>
+    </div>
+  </header>
+
+  <!-- MÉTRICAS CLAVE -->
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-top">
+        <span class="metric-label">Asesores Activos</span>
+        <i class="fas fa-user-check text-emerald-400"></i>
+      </div>
+      <div class="metric-value">{{ metrics.asesoresActivos }}</div>
+      <div class="metric-change positive">
+        <i class="fas fa-arrow-up"></i> +2 este mes
+      </div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-top">
+        <span class="metric-label">Total Atenciones</span>
+        <i class="fas fa-comment-dots text-indigo-400"></i>
+      </div>
+      <div class="metric-value">{{ metrics.totalAtenciones }}</div>
+      <div class="metric-change positive">
+        <i class="fas fa-arrow-up"></i> +12% vs semana pasada
+      </div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-top">
+        <span class="metric-label">Tiempo Prom. Respuesta</span>
+        <i class="fas fa-clock text-amber-400"></i>
+      </div>
+      <div class="metric-value">{{ metrics.tiempoRespuesta }}</div>
+      <div class="metric-change positive">
+        <i class="fas fa-arrow-down"></i> -30s de mejora
+      </div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-top">
+        <span class="metric-label">Satisfacción CSAT</span>
+        <i class="fas fa-smile text-sky-400"></i>
+      </div>
+      <div class="metric-value">{{ metrics.csat }}</div>
+      <div class="metric-change neutral">Basado en 420 reseñas</div>
+    </div>
+  </div>
+
+  <!-- TABLA DE RENDIMIENTO DE ASESORES -->
+  <div class="table-container">
+    <div class="table-header">
+      <div>
+        <h2>Rendimiento de Asesores</h2>
+        <p>Monitoreo en tiempo real del equipo de soporte</p>
+      </div>
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Buscar asesor..." />
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+        <tr>
+          <th>Asesor</th>
+          <th>Estado</th>
+          <th>Casos Asignados</th>
+          <th>Resueltos Hoy</th>
+          <th>Calificación</th>
+          <th class="text-right">Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let asesor of asesores">
+          <td>
+            <div class="user-cell">
+              <div class="avatar" [ngClass]="{
+                  'bg-indigo-950 border-indigo-500/30 text-indigo-300': asesor.iniciales === 'CR',
+                  'bg-purple-950 border-purple-500/30 text-purple-300': asesor.iniciales === 'MG',
+                  'bg-slate-800 border-slate-700 text-slate-400': asesor.iniciales === 'JL'
+                }">
+                {{ asesor.iniciales }}
+              </div>
+              <div>
+                <p class="user-name">{{ asesor.nombre }}</p>
+                <p class="user-email">{{ asesor.email }}</p>
+              </div>
+            </div>
+          </td>
+          <td>
+              <span class="status-badge" [ngClass]="{
+                'online': asesor.estado === 'online',
+                'pausa': asesor.estado === 'pausa',
+                'offline': asesor.estado === 'offline'
+              }">
+                <span class="status-dot"></span>
+                {{ asesor.estado === 'online' ? 'Online' : asesor.estado === 'pausa' ? 'En pausa' : 'Offline' }}
+              </span>
+          </td>
+          <td class="font-medium">{{ asesor.casos }} activos</td>
+          <td>{{ asesor.resueltos }}</td>
+          <td class="calificacion">★ {{ asesor.calificacion }}</td>
+          <td class="text-right">
+            <button class="btn-more" (click)="verDetalles(asesor)" title="Ver detalles">
+              <i class="fas fa-ellipsis-vertical"></i>
+            </button>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

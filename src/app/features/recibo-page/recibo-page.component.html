@@ -1,0 +1,237 @@
+<div class="dashboard-container">
+
+  <!-- ==========================================
+  HEADER UNIFICADO (Igual al Home Móvil)
+  ========================================== -->
+  <header class="header">
+    <div class="header-content">
+
+      <!-- Vista móvil: flecha + título centrado (como la app real) -->
+      <div class="header-mobile-bar">
+        <button class="btn-back" (click)="irA('inicio')" aria-label="Volver">
+          <i class="bi bi-arrow-left"></i>
+        </button>
+        <span class="header-mobile-title">Mi recibo</span>
+      </div>
+
+      <!-- Lado izquierdo: Avatar y Saludo (solo escritorio) -->
+      <div class="header-user">
+        <div class="avatar">{{ userInitials }}</div>
+        <div class="greeting">
+          <h1>Mi recibo, {{ userName }}</h1>
+          <p>{{ userPlan }}</p>
+        </div>
+      </div>
+
+      <!-- CENTRO: Enlaces de navegación para Web -->
+      <nav class="desktop-nav">
+        <a href="#" (click)="irA('inicio')">Inicio</a>
+        <a href="#" class="active" (click)="irA('recibo')">Recibos</a>
+        <a href="#" (click)="irA('beneficios')">Beneficios</a>
+        <a href="#" (click)="irA('tienda')">Tienda</a>
+        <a href="#" (click)="irA('soporte')">Soporte</a>
+      </nav>
+
+      <!-- Lado derecho: Menú de 3 puntos (⋮) -->
+      <div class="header-actions">
+        <div class="menu-container" (click)="toggleMenu()">
+          <i class="bi bi-three-dots-vertical menu-icon"></i>
+          <div class="dropdown-menu" [class.open]="menuAbierto">
+            <div class="dropdown-item" (click)="irAConfiguracion()">
+              <i class="bi bi-gear"></i> Configuración
+            </div>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-item" (click)="cerrarSesion()">
+              <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ==========================================
+  CONTENIDO PRINCIPAL
+  ========================================== -->
+  <main class="container">
+
+    <!-- MENÚ DE MESES -->
+    <nav class="months-nav">
+      <span (click)="cambiarMes($event)">Febrero</span>
+      <span (click)="cambiarMes($event)">Marzo</span>
+      <span (click)="cambiarMes($event)">Abril</span>
+      <span (click)="cambiarMes($event)">Mayo</span>
+      <span (click)="cambiarMes($event)">Junio</span>
+      <span class="active" (click)="cambiarMes($event)">Julio</span>
+    </nav>
+
+    <!-- LAYOUT PRINCIPAL -->
+    <div class="dashboard-layout">
+
+      <!-- COLUMNA IZQUIERDA -->
+      <div class="col-izquierda">
+
+        <!-- Resumen de cuenta -->
+        <section class="card">
+          <h2>Resumen de mi cuenta</h2>
+          <div class="status-box">
+            <div class="status-col">
+              <small>Estado:</small>
+              <p class="status-value" [class.status-alerta]="!estadoPago.includes('✓')">{{ estadoPago }}</p>
+            </div>
+            <div class="total-amount">
+              <small>Total:</small>
+              <p>{{ total }}</p>
+              <small *ngIf="subtotalPeriodo && igvPeriodo" class="total-desglose">Subtotal S/ {{ subtotalPeriodo }} + IGV S/ {{ igvPeriodo }}</small>
+            </div>
+          </div>
+          <div class="details-list">
+            <p><span>Vencimiento:</span> <strong>{{ vencimiento }}</strong></p>
+            <p><span>Código de pago:</span> <strong>{{ codigoPago }}</strong></p>
+            <p><span>Renovación:</span> <strong>{{ renovacion }}</strong></p>
+            <p *ngIf="antiguedadCliente"><span>Antigüedad:</span> <strong>{{ antiguedadCliente }}</strong></p>
+            <p *ngIf="serviciosContratados"><span>Servicios:</span> <strong>{{ serviciosContratados }}</strong></p>
+          </div>
+        </section>
+        <!-- ========================================== -->
+        <!-- NUEVO BLOQUE: ¿TIENES DUDAS? PREGÚNTALE A CLARÍA -->
+        <!-- ========================================== -->
+        <div class="ia-prompt-card" (click)="abrirMoviDesdeRecibo()">
+          <div class="ia-prompt-icon">
+            <img
+              ngSrc="assets/images/movi_head.png"
+              alt="Movi"
+              width="37"
+              height="38"
+              priority
+              style="object-fit: contain; border-radius: 4px;"
+            />
+          </div>
+          <div class="ia-prompt-text">
+            <span class="ia-prompt-title">¿Tienes dudas con tu recibo?</span>
+            <span class="ia-prompt-sub">Pregúntale a Movi, tu asistente inteligente de Movistar</span>
+          </div>
+          <span class="ia-prompt-arrow">›</span>
+        </div>
+        <!-- ========================================== -->
+        <!-- OTROS -->
+        <section class="card">
+          <h3>Otros</h3>
+
+          <div class="other-option" (click)="abrirReciboDigital()">
+            <div class="option-left">
+              <div class="option-icon"><i class="bi bi-envelope"></i></div>
+              <div class="option-text">
+                <span class="option-title">Afiliación al Recibo Digital</span>
+                <span class="option-desc">Puedes registrar o actualizar tus datos para recibir tu recibo en tu correo.</span>
+              </div>
+            </div>
+            <span class="option-arrow">›</span>
+          </div>
+
+          <div class="other-option" (click)="descargarPDF()">
+            <div class="option-left">
+              <div class="option-icon"><i class="bi bi-file-pdf"></i></div>
+              <div class="option-text">
+                <span class="option-title">Visualiza tu PDF</span>
+                <span class="option-desc">Aquí podrás encontrar tu documento emitido cada mes.</span>
+              </div>
+            </div>
+            <span class="option-arrow">›</span>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- COLUMNA DERECHA -->
+      <div class="col-derecha">
+
+        <!-- NOTIFICACIONES -->
+        <section class="card">
+          <h3>Notificaciones</h3>
+          <div class="alert-banner" (click)="abrirMoviDesdeRecibo()">
+            <img
+              ngSrc="assets/images/movi_head.png"
+              alt="Movi"
+              width="30"
+              height="30"
+              class="alert-banner-icon"
+            />
+            <span class="alert-banner-text"><strong>Movi</strong> tiene una actualización sobre tu fecha de vencimiento — pregúntale para más detalles</span>
+            <span class="alert-banner-arrow">›</span>
+          </div>
+        </section>
+
+        <!-- PLAN Y ADICIONALES -->
+        <section class="card">
+          <h3>Plan y Adicionales</h3>
+          <div class="plan-item" *ngFor="let item of cargosPlan">
+            <div class="plan-item-icon"><i class="bi bi-phone"></i></div>
+            <div class="plan-item-text">
+              <strong>{{ item.nombre }}</strong>
+              <p *ngIf="item.descripcion">{{ item.descripcion }}</p>
+            </div>
+            <strong class="plan-item-monto">{{ item.monto }}</strong>
+          </div>
+        </section>
+
+        <!-- MONTOS DESCONTADOS -->
+        <section class="card" *ngIf="montosDescontados.length > 0">
+          <h3>Montos descontados</h3>
+          <div class="plan-item" *ngFor="let item of montosDescontados">
+            <div class="plan-item-icon plan-item-icon-descuento"><i class="bi bi-percent"></i></div>
+            <div class="plan-item-text">
+              <strong>{{ item.nombre }}</strong>
+              <p *ngIf="item.descripcion">{{ item.descripcion }}</p>
+            </div>
+            <strong class="plan-item-monto descuento">{{ item.monto }}</strong>
+          </div>
+        </section>
+
+        <!-- EVOLUTIVO MENSUAL -->
+        <section class="card">
+          <h3>Evolutivo mensual</h3>
+          <div class="bar-chart">
+            <div class="bar-col" *ngFor="let mes of evolutivo">
+              <span class="bar-val">{{ mes.valor }}</span>
+              <div class="bar" [style.height]="mes.altura"></div>
+              <span class="bar-label" [innerHTML]="mes.mes"></span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ==========================================
+  BARRA DE NAVEGACIÓN MÓVIL (BOTTOM)
+  ========================================== -->
+  <nav class="mobile-nav">
+    <button
+      *ngFor="let tab of tabs"
+      class="nav-item"
+      [class.active]="activeTab === tab.id"
+      (click)="activeTab = tab.id; irA(tab.id)"
+      type="button"
+    >
+      <i class="nav-icon {{ tab.icon }}"></i>
+      <span>{{ tab.label }}</span>
+    </button>
+  </nav>
+
+  <!-- BURBUJA DE MOVI -->
+  <!-- ===== WIDGET DE CANALES (Movi + WhatsApp) - mismo patrón que home-movil ===== -->
+  <app-widget-canales
+    [claraAbierta]="chatWidget?.abierto ?? false"
+    (openMovi)="abrirMoviDesdeRecibo()"
+    (openWhatsApp)="abrirWhatsAppDesdeRecibo()"
+    (cerrarMovi)="cerrarMoviDesdeRecibo()">
+  </app-widget-canales>
+
+  <app-chat-widget [mostrarBoton]="false" [clienteId]="clienteId"></app-chat-widget>
+
+</div>

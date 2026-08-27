@@ -1,0 +1,158 @@
+<div class="pantalla-llamada" [class.en-curso]="estado !== 'inicio'" [class.flotante]="flotante">
+
+  <!-- Estado inicial: pantalla de marcado -->
+  <div class="vista-inicio" *ngIf="estado === 'inicio'">
+    <div class="marca">Movistar</div>
+    <h1 class="titulo-inicio">Movi</h1>
+    <p class="subtitulo-inicio">Tu asistente de facturación, en una llamada</p>
+
+    <button class="boton-llamar" (click)="iniciarLlamada()">
+      <svg viewBox="0 0 24 24" class="icono-telefono" fill="currentColor">
+        <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.2c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.3 1.1z"/>
+      </svg>
+      Llamar a Movi
+    </button>
+
+    <p class="error" *ngIf="errorMensaje">{{ errorMensaje }}</p>
+  </div>
+
+  <!-- Vista de llamada en curso -->
+  <div class="vista-llamada" *ngIf="estado !== 'inicio'">
+
+    <div class="encabezado-llamada">
+      <span class="nombre-contacto">Movi · Movistar</span>
+      <span class="duracion" *ngIf="estado !== 'llamando'">{{ duracionFormateada }}</span>
+    </div>
+
+    <!-- El orbe de voz: cambia de color/animación según el estado -->
+    <div class="contenedor-orbe">
+      <div class="anillo anillo-1" [class]="estado"></div>
+      <div class="anillo anillo-2" [class]="estado"></div>
+      <div class="orbe" [class]="estado"></div>
+    </div>
+
+    <p class="etiqueta-estado">{{ etiquetaEstado }}</p>
+
+    <!-- Chat completo de la conversación (scrollable) -->
+    <div class="chat-conversacion">
+      <ng-container *ngFor="let linea of transcripcion">
+        <div
+          class="linea-transcripcion"
+          [class.cliente]="linea.autor === 'cliente'"
+        >
+          <span class="autor">{{ linea.autor === 'cliente' ? 'Tú' : 'Movi' }}</span>
+          {{ linea.texto }}
+        </div>
+
+        <!-- Tarjeta de recibo: aparece una sola vez, junto a la respuesta que lo menciona -->
+        <div class="tarjeta-recibo" *ngIf="linea.tarjetaRecibo">
+          <div class="tarjeta-recibo-encabezado">
+            <svg viewBox="0 0 24 24" class="icono-recibo" fill="currentColor">
+              <path d="M6 2v20l3-2 3 2 3-2 3 2V2H6zm10 12H8v-2h8v2zm0-4H8V8h8v2z"/>
+            </svg>
+            <span>Tu recibo</span>
+          </div>
+          <div class="tarjeta-recibo-monto">S/ {{ linea.tarjetaRecibo.monto }}</div>
+          <div class="tarjeta-recibo-periodo">{{ linea.tarjetaRecibo.periodo }}</div>
+        </div>
+      </ng-container>
+    </div>
+
+    <!-- Pastillas de sugerencias: solo antes del primer mensaje del cliente -->
+    <div class="pastillas-sugerencias" *ngIf="transcripcion.length <= 1 && estado !== 'finalizada'">
+      <button
+        class="pastilla"
+        *ngFor="let sugerencia of sugerencias"
+        (click)="usarSugerencia(sugerencia)"
+        [disabled]="estado === 'pensando' || estado === 'llamando'"
+      >
+        {{ sugerencia }}
+      </button>
+    </div>
+
+    <p class="error" *ngIf="errorMensaje">{{ errorMensaje }}</p>
+
+    <!-- Input de texto: alternativa a hablar -->
+    <form class="fila-input-texto" *ngIf="estado !== 'finalizada'" (ngSubmit)="enviarTexto()">
+      <input
+        type="text"
+        class="input-texto"
+        placeholder="O escribe tu pregunta aquí..."
+        [(ngModel)]="textoEscrito"
+        name="textoEscrito"
+        [disabled]="estado === 'pensando' || estado === 'llamando'"
+        autocomplete="off"
+      />
+      <button
+        type="submit"
+        class="boton-enviar-texto"
+        [disabled]="!textoEscrito.trim() || estado === 'pensando' || estado === 'llamando'"
+      >
+        <svg viewBox="0 0 24 24" class="icono-enviar" fill="currentColor">
+          <path d="M2 21l21-9L2 3v7l15 2-15 2z"/>
+        </svg>
+      </button>
+    </form>
+
+    <!-- Indicador de escucha continua (ya no hace falta presionar nada para hablar) -->
+    <div class="controles" *ngIf="estado !== 'finalizada'">
+      <div class="indicador-escucha" [class.activo]="estado === 'escuchando'">
+        <svg viewBox="0 0 24 24" class="icono-mic" fill="currentColor">
+          <path d="M12 14a3 3 0 003-3V6a3 3 0 10-6 0v5a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.9V21h2v-3.1a7 7 0 006-6.9h-2z"/>
+        </svg>
+        <span>Micrófono siempre activo - habla cuando quieras</span>
+      </div>
+
+      <button class="boton-colgar" (click)="finalizarLlamada()">
+        <svg viewBox="0 0 24 24" class="icono-colgar" fill="currentColor">
+          <path d="M12 9c-1.6 0-3.2.3-4.6.8-.4.2-.9 0-1.1-.4L5 6.7c-.2-.4-.1-.9.3-1.1C7.6 4.6 9.8 4 12 4s4.4.6 6.7 1.6c.4.2.5.7.3 1.1l-1.3 2.7c-.2.4-.7.6-1.1.4C15.2 9.3 13.6 9 12 9z" opacity=".3"/>
+          <path d="M2.7 8.9c-.4-.4-.4-1 0-1.4C5.4 5 8.6 3.5 12 3.5s6.6 1.5 9.3 4c.4.4.4 1 0 1.4l-2.8 2.8c-.4.4-1 .4-1.4.1-.7-.5-1.4-.9-2.2-1.2-.4-.1-.6-.5-.6-.9v-2c-.8-.2-1.6-.3-2.3-.3s-1.5.1-2.3.3v2c0 .4-.3.8-.6.9-.8.3-1.5.7-2.2 1.2-.4.3-1 .3-1.4-.1L2.7 8.9z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="aviso-derivado" *ngIf="estado === 'finalizada' && derivadoAAsesor">
+      <svg viewBox="0 0 24 24" class="icono-derivado" fill="currentColor">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+      </svg>
+      <p class="aviso-derivado-texto">
+        Tu consulta fue derivada a un asesor humano. Te contactaremos pronto.
+      </p>
+      <p class="aviso-derivado-duracion">Duración de la llamada: {{ duracionFormateada }}</p>
+    </div>
+
+    <div class="encuesta-cierre" *ngIf="estado === 'finalizada' && !encuestaEnviada">
+      <p class="encuesta-titulo">¿Cómo estuvo la atención de Movi?</p>
+      <div class="encuesta-estrellas">
+        <button
+          class="estrella"
+          *ngFor="let n of [1, 2, 3, 4, 5]"
+          [class.activa]="puntajeSeleccionado !== null && n <= puntajeSeleccionado"
+          (click)="puntajeSeleccionado = n"
+        >★</button>
+      </div>
+
+      <p class="encuesta-titulo">¿Cómo preferís que te hable la próxima vez?</p>
+      <div class="encuesta-opciones">
+        <button class="opcion" [class.activa]="estiloSeleccionado === 'concreto'" (click)="estiloSeleccionado = 'concreto'">Directo al grano</button>
+        <button class="opcion" [class.activa]="estiloSeleccionado === 'explicado'" (click)="estiloSeleccionado = 'explicado'">Con explicación</button>
+      </div>
+      <div class="encuesta-opciones">
+        <button class="opcion" [class.activa]="tonoSeleccionado === 'formal'" (click)="tonoSeleccionado = 'formal'">De usted</button>
+        <button class="opcion" [class.activa]="tonoSeleccionado === 'informal'" (click)="tonoSeleccionado = 'informal'">De tú</button>
+      </div>
+
+      <button class="boton-enviar-encuesta" [disabled]="!puntajeSeleccionado" (click)="enviarEncuesta()">
+        Enviar
+      </button>
+    </div>
+
+    <p class="encuesta-gracias" *ngIf="estado === 'finalizada' && encuestaEnviada">
+      ¡Gracias por tu feedback!
+    </p>
+
+    <button class="boton-nueva-llamada" *ngIf="estado === 'finalizada'" (click)="estado = 'inicio'">
+      Volver a llamar
+    </button>
+  </div>
+</div>

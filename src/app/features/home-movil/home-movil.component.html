@@ -1,0 +1,200 @@
+<div class="home-movil-container">
+
+  <!-- ==========================================
+  HEADER
+  ========================================== -->
+  <header class="header">
+    <div class="header-content">
+
+      <!-- Vista móvil: menú hamburguesa + saludo + refresh (como la app real) -->
+      <div class="header-mobile-bar">
+        <button class="btn-hamburger" (click)="toggleMenu()" aria-label="Menú">
+          <i class="bi bi-list"></i>
+        </button>
+        <h1 class="header-mobile-title">¡Hola, {{ userName }}!</h1>
+        <button class="btn-refresh" (click)="actualizar()" aria-label="Actualizar">
+          <i class="bi bi-arrow-clockwise"></i>
+        </button>
+      </div>
+
+      <!-- Lado izquierdo: Avatar y Saludo (solo escritorio) -->
+      <div class="header-user">
+        <div class="avatar">{{ userInitials }}</div>
+        <div class="greeting">
+          <h1>¡Hola, {{ userName }}!</h1>
+          <p>{{ userPlan }}</p>
+        </div>
+      </div>
+
+      <!-- CENTRO: Enlaces de navegación para Web -->
+      <nav class="desktop-nav">
+        <a href="#" class="active" (click)="irA('inicio')">Inicio</a>
+        <a href="#" (click)="irA('recibo')">Recibos</a>
+        <a href="#" (click)="irA('beneficios')">Beneficios</a>
+        <a href="#" (click)="irA('tienda')">Tienda</a>
+        <a href="#" (click)="irA('soporte')">Soporte</a>
+      </nav>
+
+      <!-- Lado derecho: Menú de 3 puntos (⋮) (solo escritorio) -->
+      <div class="header-actions">
+        <div class="menu-container" (click)="toggleMenu()">
+          <i class="bi bi-three-dots-vertical menu-icon"></i>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Menú desplegable compartido (hamburguesa en móvil, 3 puntos en escritorio) -->
+    <div class="dropdown-menu" [class.open]="menuAbierto">
+      <div class="dropdown-item" (click)="irAConfiguracion()">
+        <i class="bi bi-gear"></i> Configuración
+      </div>
+      <div class="dropdown-divider"></div>
+      <div class="dropdown-item" (click)="cerrarSesion()">
+        <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+  CONTENIDO PRINCIPAL
+  ========================================== -->
+  <main class="container">
+
+    <!-- BANNER NIVEL / MOVISTAR GOLD -->
+    <div class="level-badge">
+      <span>🏆 {{ subscriptionType }}</span>
+      <button class="btn-gold" (click)="verBeneficios()">{{ subscriptionBenefits }} ›</button>
+    </div>
+
+    <!-- SELECTOR DE SERVICIO -->
+    <div class="selector-card">
+      <div class="selector-icon"><i class="bi bi-phone"></i></div>
+      <div class="selector-info">
+        <strong>{{ userPhoneFormateado }}</strong>
+        <select id="line-selector" (change)="changeService($event)" [value]="serviceType">
+          <option value="Prepago">Prepago</option>
+          <option value="Postpago">Postpago</option>
+        </select>
+      </div>
+      <i class="bi bi-chevron-down selector-chevron"></i>
+    </div>
+
+    <!-- LAYOUT ADAPTABLE PARA WEB -->
+    <div class="dashboard-layout">
+
+      <!-- COLUMNA PRINCIPAL -->
+      <div class="col-principal">
+
+        <!-- BANNER PROMOCIONAL -->
+        <div class="promo-banner">
+          <div>
+            <h3>30GB GRATIS x6 meses</h3>
+            <p class="promo-plan">{{ currentPlan }}</p>
+            <p>{{ planDescription }}</p>
+          </div>
+          <button class="btn-gold btn-cyan" (click)="obtenerPromo()">
+            Obtener
+          </button>
+        </div>
+        <div class="promo-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+
+        <!-- ACCIONES RÁPIDAS -->
+        <div class="quick-actions">
+          <div class="action-btn" (click)="improvePlan()">
+            <div class="action-icon"><i class="{{ mainOptions[0].icon }}"></i></div>
+            <span>{{ mainOptions[0].label }}</span>
+          </div>
+          <div class="action-btn" (click)="renewEquipment()">
+            <div class="action-icon"><i class="{{ mainOptions[1].icon }}"></i></div>
+            <span>{{ mainOptions[1].label }}</span>
+          </div>
+        </div>
+
+        <!-- SECCIÓN CONSUMOS -->
+        <section>
+          <h2 class="section-title">Mis consumos</h2>
+          <p class="consumos-sub">
+            Se renuevan el 18 Ago. - {{ dataMovistar.daysLeft }}
+          </p>
+
+          <div class="consumos-grid">
+            <!-- DATOS LIBRES -->
+            <div class="consumo-card">
+              <h4>Datos Libres</h4>
+              <div class="consumo-label">Te quedan</div>
+              <div class="consumo-value">{{ dataFree.remaining }}</div>
+              <div class="consumo-limit">de {{ dataFree.total }}</div>
+            </div>
+
+            <!-- MOVISTAR TOTAL -->
+            <div class="consumo-card consumo-card-green">
+              <h4>Movistar Total</h4>
+              <div class="consumo-label">
+                <span class="consumo-dot"></span> Te quedan
+              </div>
+              <div class="consumo-value">{{ dataMovistar.remaining }}</div>
+              <div class="consumo-limit">de {{ dataMovistar.total }}</div>
+              <div class="consumo-vence">Vence en {{ dataMovistar.daysLeft }}</div>
+            </div>
+          </div>
+
+          <button class="btn-ver-plan" (click)="viewFullPlan()">Ver mi plan</button>
+        </section>
+
+      </div>
+
+      <!-- COLUMNA SECUNDARIA (Útil en Web) -->
+      <div class="col-secundaria">
+        <div class="promo-banner promo-recibo" (click)="irA('recibo')">
+          <div>
+            <h3>Mi Recibo</h3>
+            <p *ngIf="montoActual; else reciboCargando">
+              S/ {{ montoActual }} · {{ periodoActual }}
+              <ng-container *ngIf="estadoDeuda">({{ estadoDeuda }})</ng-container>
+            </p>
+            <ng-template #reciboCargando>
+              <p>Último recibo cancelado adecuadamente.</p>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ==========================================
+  BARRA DE NAVEGACIÓN MÓVIL (BOTTOM)
+  ========================================== -->
+  <!-- En home-movil.component.html -->
+  <nav class="mobile-nav">
+    <button
+      *ngFor="let tab of tabs"
+      class="nav-item"
+      [class.active]="activeTab === tab.id"
+      (click)="activeTab = tab.id; irA(tab.id)"
+      type="button"
+    >
+      <i class="nav-icon {{ tab.icon }}"></i>
+      <span>{{ tab.label }}</span>
+    </button>
+  </nav>
+  <!-- ... resto del contenido de home-movil ... -->
+
+  <!-- ===== WIDGET DE CANALES ===== -->
+  <app-widget-canales
+    [claraAbierta]="chatWidget?.abierto ?? false"
+    (openMovi)="abrirMovi()"
+    (openWhatsApp)="abrirWhatsApp()"
+    (cerrarMovi)="cerrarMovi()">
+  </app-widget-canales>
+
+  <!-- PANEL DE MOVI (se abre desde el menú de canales, sin burbuja propia) -->
+  <app-chat-widget [mostrarBoton]="false" [clienteId]="clienteId"></app-chat-widget>
+
+</div>

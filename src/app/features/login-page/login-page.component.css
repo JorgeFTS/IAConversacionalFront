@@ -1,0 +1,595 @@
+/* ==========================================
+   LOGIN - NUEVO DISEÑO COMPLETO
+   ========================================== */
+:host {
+  --movistar-blue: #019df4;
+  --movistar-dark-blue: #0b2739;
+  --movistar-gradient-top: #008be3;
+  --movistar-gradient-mid: #0a4f91;
+  --movistar-bg: #0b1f33;
+}
+
+
+
+/* ==========================================
+   CONTENEDOR PRINCIPAL
+   ========================================== */
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--movistar-bg);  /* <--- AGREGA ESTA LÍNEA */
+}
+
+.main-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* ==========================================
+   HERO / ILUSTRACIÓN
+   ========================================== */
+.hero-section {
+  background: linear-gradient(180deg, var(--movistar-gradient-top) 0%, var(--movistar-gradient-mid) 60%, var(--movistar-bg) 100%);  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px 20px 0 20px;
+  position: relative;
+  overflow: hidden;
+  min-height: 260px;
+}
+
+.brand-logo svg {
+  width: 56px;
+  height: 56px;
+  fill: white;
+}
+
+.illustration-container {
+  width: 100%;
+  max-width: 400px;
+  height: 200px;
+  margin-top: auto;
+}
+
+/* ==========================================
+   INTERACCIÓN
+   ========================================== */
+.interaction-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 20px 32px 20px;
+  gap: 20px;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 400px;
+  /* Antes esta sección solo tomaba su altura natural (min-height:400px) dentro de
+     .main-layout, dejando el espacio sobrante de la pantalla vacío DESPUÉS de los
+     botones (en vez de repartido). Con flex:1 crece para ocupar todo el espacio
+     restante bajo el hero, y su justify-content:center (ya existía) centra los
+     botones ahí adentro - quedan más abajo y más centrados verticalmente. */
+  flex: 1;
+}
+
+/* ==========================================
+   VISTA INICIAL
+   ========================================== */
+.vista-inicial {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ==========================================
+   BOTONES DE ACCIÓN
+   ========================================== */
+.actions-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 25px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  position: relative;
+}
+
+.btn-register {
+  background-color: var(--movistar-blue);
+  color: white;
+}
+
+.btn-register:hover {
+  background-color: #0080ca;
+}
+
+.btn-login {
+  background-color: transparent;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.btn-login:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.click-indicator {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  background-color: #e11d48;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 12px;
+}
+
+/* ==========================================
+   ACCESOS RÁPIDOS
+   ========================================== */
+.shortcuts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px 12px;
+  width: 100%;
+}
+
+.shortcut-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.shortcut-item:hover {
+  transform: translateY(-3px);
+}
+
+.shortcut-icon {
+  width: 26px;
+  height: 26px;
+  color: white;
+  font-size: 24px;
+}
+
+.shortcut-item label {
+  font-size: 0.75rem;
+  color: #cbd5e1;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+/* ==========================================
+   VISTA DE LOGIN
+   ========================================== */
+.vista-login {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.btn-volver {
+  background: none;
+  border: none;
+  color: #cbd5e1;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 4px 0;
+  font-family: inherit;
+}
+
+.btn-volver:hover {
+  color: white;
+}
+
+.login-titulo {
+  font-size: 22px;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+}
+
+.login-subtitulo {
+  font-size: 14px;
+  color: #94a3b8;
+  margin: -8px 0 0 0;
+}
+
+/* ==========================================
+   SELECTOR DE ROLES (Tarjetas)
+   ========================================== */
+.roles-container {
+  width: 100%;
+  margin: 4px 0;
+}
+
+.roles-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.roles-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.rol-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12px 6px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: rgba(255, 255, 255, 0.05);
+  position: relative;
+}
+
+.rol-card:hover {
+  border-color: var(--movistar-blue);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.rol-card.activo {
+  border-color: var(--movistar-blue);
+  background: rgba(1, 157, 244, 0.15);
+  box-shadow: 0 0 0 3px rgba(1, 157, 244, 0.2);
+}
+
+.rol-icono {
+  font-size: 22px;
+  color: #cbd5e1;
+  margin-bottom: 4px;
+}
+
+.rol-card.activo .rol-icono {
+  color: var(--movistar-blue);
+}
+
+/* Apila título y descripción en vez de dejarlos correr en la misma línea (ambos son
+   <span>, inline por defecto) - se nota sobre todo en móvil, donde el rol-card pasa a
+   fila y el único rol visible (Cliente) sí trae descripción. */
+.rol-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rol-titulo {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.rol-descripcion {
+  font-size: 10px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.rol-check {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  color: var(--movistar-blue);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* ==========================================
+   FORMULARIO DE LOGIN
+   ========================================== */
+.login-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.input-group {
+  width: 100%;
+}
+
+.input-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin-bottom: 4px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: white;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+  border-color: var(--movistar-blue);
+  box-shadow: 0 0 0 3px rgba(1, 157, 244, 0.15);
+}
+
+.input-group input::placeholder {
+  color: #94a3b8;
+}
+
+.login-error {
+  color: #dc2626;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  margin: -8px 0 4px;
+}
+
+/* ==========================================
+   BOTÓN INGRESAR
+   ========================================== */
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  background-color: #5CB615;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.btn-primary:hover {
+  background-color: #4a9a10;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(92, 182, 21, 0.4);
+}
+
+.btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ==========================================
+   TÉRMINOS
+   ========================================== */
+.terms-text {
+  font-size: 12px;
+  color: #94a3b8;
+  text-align: center;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+.terms-text a {
+  color: var(--movistar-blue);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* ==========================================
+   RESPONSIVE (Desktop / Tablet / Móvil)
+   ========================================== */
+@media (min-width: 768px) {
+  .app-container {
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #0f2b48 0%, #06101a 100%);
+    padding: 40px 20px;
+  }
+
+  .main-layout {
+    flex-direction: row;
+    max-width: 960px;
+    min-height: 580px;
+    background-color: var(--movistar-bg);
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+  }
+
+  .hero-section {
+    flex: 1;
+    justify-content: space-between;
+    padding: 40px 20px 0 20px;
+    background: linear-gradient(135deg, var(--movistar-gradient-top) 0%, var(--movistar-gradient-mid) 100%);
+    min-height: 100%;
+  }
+
+  .brand-logo svg {
+    width: 64px;
+    height: 64px;
+  }
+
+  .illustration-container {
+    max-width: 100%;
+    height: 280px;
+  }
+
+  .interaction-section {
+    flex: 1;
+    padding: 40px 32px;
+    justify-content: center;
+    max-width: 500px;
+  }
+
+  .roles-grid {
+    gap: 12px;
+  }
+
+  .rol-card {
+    padding: 16px 10px;
+  }
+
+  .rol-icono {
+    font-size: 28px;
+  }
+
+  .vista-inicial {
+    gap: 28px;
+  }
+
+  .shortcuts-grid {
+    gap: 24px 16px;
+  }
+
+  .shortcut-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 28px;
+  }
+}
+
+/* Mismo umbral que usa login-page.component.ts para decidir isMobile (window.innerWidth
+   < 768) - si este breakpoint queda más angosto que ese, hay un rango de anchos donde el
+   TS ya filtró a un solo rol ("Cliente") pero el CSS todavía usa el grid de 3 columnas
+   pensado para Asesor/Administrador, y la tarjeta termina angosta y mal posicionada. */
+@media (max-width: 767px) {
+  .hero-section {
+    /* Al menos la mitad de la pantalla, como pidió el usuario. */
+    min-height: 50vh;
+    padding: 16px 12px 0 12px;
+  }
+
+  .brand-logo svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .illustration-container {
+    /* height fija reemplazada por flex:1 - crece para llenar todo el hero debajo del
+       logo, en vez de quedar chica con espacio vacío alrededor. El SVG usa
+       preserveAspectRatio="xMidYMax slice" (ver login-page.component.html), así que
+       llena el contenedor sin deformarse sea cual sea su alto real. */
+    height: auto;
+    flex: 1;
+    max-width: 100%;
+  }
+
+  .interaction-section {
+    padding: 16px 16px 20px 16px;
+    /* Con el hero ahora en 50vh, el flex:1 + justify-content:center de la regla base
+       (agregado cuando el hero era chico) dejaba un hueco vacío grande entre la imagen
+       y "Registrarme" - acá se revierte para que los botones arranquen justo debajo de
+       la imagen, sin centrarse en el espacio sobrante. */
+    flex: none;
+    justify-content: flex-start;
+  }
+
+  .vista-inicial {
+    gap: 16px;
+  }
+
+  .shortcuts-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px 8px;
+  }
+
+  .shortcut-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+  }
+
+  .shortcut-item label {
+    font-size: 0.65rem;
+  }
+
+  .btn {
+    padding: 12px;
+    font-size: 0.85rem;
+  }
+
+  .click-indicator {
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+  }
+
+  /* Login View en móvil */
+  .roles-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .rol-card {
+    flex-direction: row;
+    align-items: center;
+    padding: 12px 16px;
+    gap: 12px;
+    text-align: left;
+  }
+
+  .rol-icono {
+    font-size: 20px;
+    margin-bottom: 0;
+  }
+
+  .rol-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .rol-descripcion {
+    font-size: 11px;
+  }
+
+  .rol-check {
+    position: relative;
+    top: auto;
+    right: auto;
+    margin-left: auto;
+  }
+
+  .login-titulo {
+    font-size: 18px;
+  }
+}

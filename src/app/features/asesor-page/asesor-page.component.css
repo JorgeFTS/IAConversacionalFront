@@ -1,0 +1,398 @@
+:host {
+  display: block;
+  height: 100vh;
+  --movistar-blue: #019df4;
+  --movistar-dark-blue: #0b2739;
+  --movistar-bg: #f4f7f9;
+  --card-bg: #ffffff;
+  --text-main: #1d262c;
+  --text-muted: #6e7e85;
+  --border-color: #e1e8ed;
+  --status-paid: #00a884;
+  --status-pending: #ff9800;
+  --status-alert: #e53935;
+  --mova-accent: #0052cc;
+  --mova-bg: #eef4ff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.dashboard-container {
+  background-color: var(--movistar-bg);
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* BARRA SUPERIOR */
+.top-bar {
+  background-color: var(--movistar-dark-blue);
+  color: white;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid var(--movistar-blue);
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.brand-logo {
+  background-color: var(--movistar-blue);
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.agent-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.88rem;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  background-color: #4caf50;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.btn-logout {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.4);
+  color: white;
+  padding: 4px 14px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+/* CONTENEDOR PRINCIPAL DUAL */
+.main-container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* COLUMNA IZQUIERDA: RESUMEN DE MOVA (CONTEXTO IA) */
+.sidebar-mova {
+  width: 360px;
+  background-color: var(--card-bg);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 20px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.mova-header {
+  background-color: var(--mova-bg);
+  border: 1px solid #cce0ff;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.mova-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mova-accent);
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.mova-summary {
+  font-size: 0.88rem;
+  color: var(--text-main);
+  line-height: 1.4;
+}
+
+.mova-detail-item {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #c2d9ff;
+  font-size: 0.82rem;
+}
+
+.mova-detail-item strong {
+  color: var(--movistar-dark-blue);
+}
+
+.chat-transcript-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.transcript-box {
+  flex: 1;
+  background-color: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.83rem;
+  overflow-y: auto;
+}
+
+.chat-msg {
+  padding: 8px 10px;
+  border-radius: 6px;
+  line-height: 1.35;
+}
+
+.chat-msg.user {
+  background-color: #e2e8f0;
+  align-self: flex-start;
+}
+
+.chat-msg.bot {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  align-self: flex-end;
+}
+
+/* COLUMNA DERECHA: PERFIL DEL CLIENTE & FACTURACIÓN */
+.content-area {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* FICHA DEL CLIENTE */
+.client-card {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.client-profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar-large {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: #e0f2fe;
+  color: var(--movistar-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.client-data h2 {
+  font-size: 1.2rem;
+  color: var(--movistar-dark-blue);
+}
+
+.client-data p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.plan-badge {
+  background-color: #e0f2fe;
+  color: #0284c7;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-block;
+  margin-top: 4px;
+}
+
+.account-status {
+  text-align: right;
+}
+
+.status-pill {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.status-pill.pending {
+  background-color: #fff3e0;
+  color: #e65100;
+}
+
+/* GRID DE METRICAS Y FACTURACIÓN */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.card {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--movistar-dark-blue);
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* TABLAS DE CONCEPTOS Y RECIBOS */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+th {
+  text-align: left;
+  padding: 10px;
+  color: var(--text-muted);
+  border-bottom: 2px solid var(--border-color);
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.amount {
+  font-weight: 600;
+  text-align: right;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.highlight-row {
+  background-color: #fff8e1;
+}
+
+.tag-diff {
+  background-color: #ffebee;
+  color: #c62828;
+  font-size: 0.72rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 6px;
+}
+
+/* BOTONES DE ACCIÓN */
+.action-bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s;
+}
+
+.btn-secondary {
+  background-color: #e2e8f0;
+  color: var(--text-main);
+}
+
+.btn-secondary:hover {
+  background-color: #cbd5e1;
+}
+
+.btn-primary {
+  background-color: var(--movistar-blue);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #008be3;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .main-container {
+    flex-direction: column;
+  }
+  .sidebar-mova {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .top-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .client-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .account-status {
+    text-align: left;
+    width: 100%;
+  }
+  .action-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

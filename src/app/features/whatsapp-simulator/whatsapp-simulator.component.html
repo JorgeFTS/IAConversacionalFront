@@ -1,0 +1,138 @@
+<div class="wa-web-container">
+  <div class="wa-web-body">
+
+    <!-- BARRA LATERAL (lista de chats, decorativa - solo "Movistar Perú" es funcional) -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <button class="btn-salir" (click)="goBack()" title="Salir del simulador"><i class="bi bi-x-lg"></i></button><!-- iconos-->
+        <div class="avatar-mini avatar-usuario">JK</div>
+        <div class="sidebar-header-icons">
+          <span class="icon-btn"><i class="bi bi-chat"></i></span>
+          <span class="icon-btn"><i class="bi bi-three-dots-vertical"></i></span>
+        </div>
+      </div>
+
+      <div class="sidebar-search">
+        <span class="search-icon"><i class="bi bi-search"></i></span>
+        <input type="text" placeholder="Buscar o empezar un chat nuevo" disabled />
+      </div>
+
+      <div class="chat-list">
+        <!-- Chat activo: Movistar Perú -->
+        <div class="chat-list-item activo">
+          <div class="avatar-mini avatar-contacto">m</div>
+          <div class="chat-list-info">
+            <div class="chat-list-top">
+              <span class="chat-list-nombre">Movistar Perú <span class="verified-badge-mini">✓</span></span>
+              <span class="chat-list-hora">{{ currentTime }}</span>
+            </div>
+            <div class="chat-list-preview">Por favor, ingresa tu número de identidad...</div>
+          </div>
+        </div>
+
+        <!-- Contactos decorativos, solo para dar contexto visual de "lista de chats" -->
+        <div class="chat-list-item" *ngFor="let contacto of contactosDecorativos">
+          <div class="avatar-mini avatar-generico">{{ contacto.inicial }}</div>
+          <div class="chat-list-info">
+            <div class="chat-list-top">
+              <span class="chat-list-nombre">{{ contacto.nombre }}</span>
+              <span class="chat-list-hora">{{ contacto.hora }}</span>
+            </div>
+            <div class="chat-list-preview">{{ contacto.preview }}</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- PANEL DE CHAT (la conversación real con Movistar Perú) -->
+    <section class="chat-panel">
+
+      <!-- HEADER -->
+      <header class="chat-header">
+        <div class="header-left">
+          <!-- Solo visible en móvil (<=760px) - ver .sidebar { display:none } en ese
+               mismo breakpoint, que es donde vivía el único botón de salir (.btn-salir)
+               antes, dejando al usuario sin forma de volver. -->
+          <button class="btn-volver-movil" (click)="goBack()" title="Volver" aria-label="Volver">
+            <i class="bi bi-arrow-left"></i>
+          </button>
+          <div class="avatar-container">
+            <div class="avatar-icon">m</div>
+          </div>
+          <div class="contact-info">
+            <span class="contact-name">Movistar Perú</span>
+            <span class="verified-badge">✓</span>
+          </div>
+        </div>
+        <div class="header-actions-group">
+          <span class="icon-btn"><i class="bi bi-search"></i></span>
+          <span class="icon-btn"><i class="bi bi-three-dots-vertical"></i></span>
+        </div>
+      </header>
+
+      <!-- CUERPO DE CHAT -->
+      <main class="chat-body" #chatBody>
+        <div class="date-separator">Hoy</div>
+        <div class="system-message">
+          Esta empresa usa un servicio seguro de Meta para administrar este chat. Toca para obtener más información.
+        </div>
+
+        <ng-container *ngFor="let msg of messages">
+          <div *ngIf="msg.type === 'outgoing'" class="message outgoing">
+            <span [innerHTML]="msg.text"></span>
+            <div class="message-meta">
+              <span>{{ msg.time }}</span>
+              <span class="double-check">✓✓</span>
+            </div>
+          </div>
+
+          <div *ngIf="msg.type === 'incoming'" class="message incoming">
+            <span *ngIf="msg.text" [innerHTML]="msg.text"></span>
+            <div class="quick-replies" *ngIf="msg.botones">
+              <button
+                *ngFor="let opcion of msg.botones"
+                class="quick-reply-btn"
+                [class.cta-movi]="opcion.accion === 'ir-movi'"
+                [disabled]="msg.botonesDeshabilitados"
+                (click)="elegirOpcion(msg, opcion)"
+              >
+                {{ opcion.label }}
+              </button>
+            </div>
+            <div class="message-meta">
+              <span>{{ msg.time }}</span>
+            </div>
+          </div>
+
+          <div *ngIf="msg.type === 'sticker'" class="sticker-card">
+            <div class="sticker-graphic">{{ msg.text }}</div>
+            <div class="sticker-banner">{{ msg.banner }}</div>
+            <div class="message-meta" style="justify-content: center; margin-top: 6px;">
+              <span>{{ msg.time }}</span>
+            </div>
+          </div>
+        </ng-container>
+      </main>
+
+      <!-- BARRA DE ENTRADA -->
+      <footer class="chat-footer">
+        <div class="input-box">
+          <span class="icon-btn"><i class="bi bi-emoji-smile"></i></span>
+          <input
+            type="text"
+            id="messageInput"
+            placeholder="Escribe un mensaje"
+            [(ngModel)]="newMessage"
+            (input)="toggleActionButton()"
+            (keydown.enter)="sendMessage()"
+          />
+          <span class="icon-btn"><i class="bi bi-paperclip"></i></span>
+        </div>
+        <button class="action-btn" (click)="handleAction()" title="Grabadora / Enviar">
+          <i class="bi" [ngClass]="toggleActionButton()"></i>
+        </button>
+      </footer>
+    </section>
+
+  </div>
+</div>
